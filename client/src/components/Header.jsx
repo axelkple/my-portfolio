@@ -2,22 +2,20 @@ import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { profile } from "../data/portfolio";
 
-const links = [
-  ["Home", "/"],
-  ["About", "/about"],
-  ["Education", "/education"],
-  ["Projects", "/projects"],
-  ["Contact", "/contact"],
-];
-
-const adminLinks = [
-  ["Manage contacts", "/contacts-admin"],
-  ["Manage education", "/education-admin"],
-];
-
 export default function Header() {
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
+
+  const links = [
+    ["Home", "/"],
+    ["About", "/about"],
+    // ["Education", "/education"],
+    ["Projects", "/projects"],
+    // Si admin, "Contact" pointe directement vers /contacts-admin
+    ["Contact", isAdmin ? "/contacts-admin" : "/contact"],
+    ["Education", isAdmin ? "/education-admin" : "/education"],
+
+  ];
 
   const handleSignOut = async () => {
     await signOut();
@@ -29,15 +27,14 @@ export default function Header() {
       <Link to="/" className="logo">{profile.name}</Link>
       <nav aria-label="Main">
         {links.map(([label, to]) => (
-          <NavLink key={to} to={to} end={to === "/"}>
+          <NavLink key={label} to={to} end={to === "/"}>
             {label}
           </NavLink>
         ))}
 
         {user ? (
           <>
-            {!isAdmin && <NavLink to="/contacts-admin">Contacts</NavLink>}
-            <span>{user.name}{isAdmin && " (admin)"}</span>
+            <span>{user.name}</span>
             <button type="button" className="btn btn-sm" onClick={handleSignOut}>
               Sign Out
             </button>
@@ -50,17 +47,6 @@ export default function Header() {
           Download my Resume
         </a>
       </nav>
-
-      {isAdmin && (
-        <nav className="admin-nav" aria-label="Admin">
-          <strong>Admin</strong>
-          {adminLinks.map(([label, to]) => (
-            <NavLink key={to} to={to}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }
