@@ -682,3 +682,227 @@ main {
   /* box-shadow: 0 6px 16px rgba(228, 87, 46, 0.4); */
   color: var(--accent-ink);
 }
+
+/* Sign up */
+.signup-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1.5rem auto 0;
+}
+
+.signup-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+.signup-form input {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.signup-form input:focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 1px;
+}
+
+.signup-form input[aria-invalid="true"] {
+  border-color: var(--danger, #b3261e);
+}
+
+.signup-form button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent, var(--ink));
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.field-error,
+.form-error {
+  color: var(--danger, #b3261e);
+  font-weight: 400;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+
+/* Sign in */
+.signin-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1.5rem auto 0;
+}
+
+.signin-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+.signin-form input {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.signin-form input:focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 1px;
+}
+
+.signin-form input[aria-invalid="true"] {
+  border-color: var(--danger, #b3261e);
+}
+
+.signin-form button[type="submit"],
+.signin-form button:not([type]) {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent, var(--ink));
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.field-error,
+.form-error {
+  color: var(--danger, #b3261e);
+  font-weight: 400;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Sign up helper text & link */
+.auth-switch {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.auth-switch a,
+.auth-switch .link-button {
+  color: var(--accent, #2563eb); /* change this color or --accent variable */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover,
+.auth-switch .link-button:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* Reset if using a <button type="button" class="link-button"> */
+.auth-switch .link-button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Education form */
+.education-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1.5rem auto 0;
+}
+
+.education-form h2 {
+  margin: 0;
+}
+
+.education-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+.education-form :is(input, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.education-form textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.education-form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 1px;
+}
+
+.education-form [aria-invalid="true"] {
+  border-color: var(--danger, #b3261e);
+}
+
+.education-form button[type="submit"],
+.education-form button:not([type]) {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent, var(--ink));
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.education-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.education-form .field-error,
+.education-form .form-error {
+  margin: 0;
+  color: var(--danger, #b3261e);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.education-form .notice {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--success, #1b6e3c);
+}

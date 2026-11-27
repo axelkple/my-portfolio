@@ -4,8 +4,11 @@ import { profile } from "../data/portfolio";
 const links = [
   ["Home", "/"],
   ["About", "/about"],
+  ["Education", "/education"],
   ["Projects", "/projects"],
   ["Contact", "/contact"],
+  ["Sign In", "/signIn"],
+  // ["Sign Up", "/signUp"],
 ];
 
 export default function Header() {
@@ -14,11 +17,13 @@ export default function Header() {
       <Link to="/" className="logo">{profile.name}</Link>
       <nav aria-label="Main">
         {links.map(([label, to]) => (
-          <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
+          <NavLink key={to} to={to} end={to === "/"}>
+            {label}
+          </NavLink>
         ))}
-        
+
         <a className="btn btn-sm" href="/axel_resume.pdf" download>
-         Download my Resume
+          Download my Resume
         </a>
       </nav>
     </header>

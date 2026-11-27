@@ -1,0 +1,99 @@
+.contacts-admin .contact-crud-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1.5rem 0;
+}
+
+.contacts-admin h3 { margin: 0; }
+
+.contacts-admin label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+.contacts-admin :is(input, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.contacts-admin :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 1px;
+}
+
+.contacts-admin [aria-invalid="true"] { border-color: var(--danger, #b3261e); }
+
+.contacts-admin button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent, var(--ink));
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contacts-admin button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.contacts-admin button.danger { background: var(--danger, #b3261e); }
+.contacts-admin button:disabled { opacity: 0.6; cursor: wait; }
+
+.contacts-admin .form-actions,
+.contacts-admin .row-actions { display: flex; gap: 0.5rem; }
+
+.contacts-admin .list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.contacts-admin .contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contacts-admin .contact-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.contacts-admin .contact-list p { margin: 0.3rem 0; }
+.contacts-admin .contact-list span { color: var(--muted, inherit); }
+
+.contacts-admin .field-error,
+.contacts-admin .form-error {
+  margin: 0;
+  color: var(--danger, #b3261e);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.contacts-admin .notice {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--success, #1b6e3c);
+}
