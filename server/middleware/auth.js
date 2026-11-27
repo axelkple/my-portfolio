@@ -1,33 +1,34 @@
 import jwt from 'jsonwebtoken';
-import { isRevoked } from '../utils/tokenBlacklist.js';
+import User from '../models/User.js';
 
-// Accepts the token from the httpOnly cookie or an "Authorization: Bearer" header
-const getToken = (req) => {
-  if (req.cookies?.token) return req.cookies.token;
-  const [scheme, token] = (req.headers.authorization || '').split(' ');
-  return scheme === 'Bearer' && token ? token : null;
-};
-
-export const requireAuth = (req, res, next) => {
-  const token = getToken(req);
-  if (!token) return res.status(401).json({ message: 'Authentication required' });
-
+// Any logged-in user (role "user" or "admin")
+export const requireAuth = async (req, res, next) => {
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET); // { id, jti, iat, exp }
-    if (isRevoked(payload.jti)) {
-      return res.status(401).json({ message: 'Token has been signed out' });
-    }
-    req.auth = payload;
+    const header = req.headers.authorization;
+    const token = header?.startsWith('Bearer ') ? header.slice(7) : req.cookies?.token;
+    if (!token) return res.status(401).json({ message: 'Authentication required' });
+
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(payload.id);
+    if (!user) return res.status(401).json({ message: 'User no longer exists' });
+
+    req.user = user;
     next();
-  } catch (err) {
-    const message = err.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
-    res.status(401).json({ message });
+  } catch {
+    res.status(401).json({ message: 'Invalid or expired token' });
   }
 };
 
-export const requireSelf = (req, res, next) => {
-  if (req.auth.id !== req.params.id) {
-    return res.status(403).json({ message: 'You can only modify your own account' });
+// Admin only. Always place AFTER requireAuth.
+export const requireAdmin = (req, res, next) => {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({ message: 'Admin access required' });
   }
   next();
+};
+
+// The user themself, or an admin
+export const requireSelfOrAdmin = (req, res, next) => {
+  if (req.user.role === 'admin' || String(req.user._id) === req.params.id) return next();
+  res.status(403).json({ message: 'Forbidden' });
 };
