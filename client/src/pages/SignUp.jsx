@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { signUpAndLogin } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
 export default function SignUp({ onSuccess }) {
   const [serverError, setServerError] = useState('');
-   const navigate = useNavigate();
+  const navigate = useNavigate();
+  const { register: registerUser } = useAuth(); // "register" est déjà pris par react-hook-form
   const {
     register,
     handleSubmit,
-    watch,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: { name: '', email: '', password: '', confirm: '' },
@@ -18,7 +19,7 @@ export default function SignUp({ onSuccess }) {
   const submit = async ({ name, email, password }) => {
     setServerError('');
     try {
-      const data = await signUpAndLogin({ name, email, password });
+      const data = await registerUser({ name, email, password }); // met à jour le contexte
       onSuccess?.(data.user);
       navigate('/');
     } catch (e) {
@@ -69,7 +70,7 @@ export default function SignUp({ onSuccess }) {
           autoComplete="new-password"
           {...register('confirm', {
             required: 'Re-enter your password.',
-            validate: (v) => v === watch('password') || 'Passwords do not match.',
+            validate: (v) => v === getValues('password') || 'Passwords do not match.',
           })}
         />
         {errors.confirm && <small className="field-error">{errors.confirm.message}</small>}

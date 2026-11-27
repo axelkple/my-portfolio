@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useAuth } from '../context/AuthContext.jsx';
 import {
   createContact,
   getContacts,
@@ -12,6 +13,7 @@ import '../styles/contacts-admin.css';
 const EMPTY = { name: '', email: '', message: '' };
 
 export default function ContactsAdmin() {
+  const { isAdmin } = useAuth();
   const [contacts, setContacts] = useState([]);
   const [editingId, setEditingId] = useState(null); // null = create mode
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,7 @@ export default function ContactsAdmin() {
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: EMPTY });
 
-  // READ
+  // READ (admin et user)
   const load = async () => {
     try {
       setContacts(await getContacts());
@@ -40,7 +42,7 @@ export default function ContactsAdmin() {
     load();
   }, []);
 
-  // CREATE or UPDATE
+  // CREATE or UPDATE (admin)
   const submit = async (values) => {
     setError('');
     setNotice('');
@@ -60,7 +62,6 @@ export default function ContactsAdmin() {
     }
   };
 
-  // Fill the form for editing
   const startEdit = (c) => {
     setEditingId(c._id);
     setNotice('');
@@ -72,7 +73,7 @@ export default function ContactsAdmin() {
     reset(EMPTY);
   };
 
-  // DELETE one
+  // DELETE one (admin)
   const remove = async (id) => {
     if (!window.confirm('Delete this contact?')) return;
     setError('');
@@ -86,7 +87,7 @@ export default function ContactsAdmin() {
     }
   };
 
-  // DELETE all
+  // DELETE all (admin)
   const removeAll = async () => {
     if (!window.confirm('Delete ALL contacts? This cannot be undone.')) return;
     setError('');
@@ -104,63 +105,67 @@ export default function ContactsAdmin() {
     <section className="section page-top contacts-admin">
       <h2>Contacts</h2>
 
-      <form className="contact-crud-form" onSubmit={handleSubmit(submit)} noValidate>
-        <h3>{editingId ? 'Edit contact' : 'New contact'}</h3>
+      {/* Formulaire Create / Update : admin seulement */}
+      {isAdmin && (
+        <form className="contact-crud-form" onSubmit={handleSubmit(submit)} noValidate>
+          <h3>{editingId ? 'Edit contact' : 'New contact'}</h3>
 
-        <label>
-          Name
-          <input
-            type="text"
-            aria-invalid={!!errors.name}
-            {...register('name', { required: 'Enter a name.' })}
-          />
-          {errors.name && <small className="field-error">{errors.name.message}</small>}
-        </label>
+          <label>
+            Name
+            <input
+              type="text"
+              aria-invalid={!!errors.name}
+              {...register('name', { required: 'Enter a name.' })}
+            />
+            {errors.name && <small className="field-error">{errors.name.message}</small>}
+          </label>
 
-        <label>
-          Email
-          <input
-            type="email"
-            aria-invalid={!!errors.email}
-            {...register('email', {
-              required: 'Enter an email.',
-              pattern: { value: /^\S+@\S+\.\S+$/, message: 'Enter a valid email address.' },
-            })}
-          />
-          {errors.email && <small className="field-error">{errors.email.message}</small>}
-        </label>
+          <label>
+            Email
+            <input
+              type="email"
+              aria-invalid={!!errors.email}
+              {...register('email', {
+                required: 'Enter an email.',
+                pattern: { value: /^\S+@\S+\.\S+$/, message: 'Enter a valid email address.' },
+              })}
+            />
+            {errors.email && <small className="field-error">{errors.email.message}</small>}
+          </label>
 
-        <label>
-          Message
-          <textarea
-            rows="4"
-            aria-invalid={!!errors.message}
-            {...register('message', {
-              required: 'Write a message.',
-              minLength: { value: 10, message: 'Use at least 10 characters.' },
-            })}
-          />
-          {errors.message && <small className="field-error">{errors.message.message}</small>}
-        </label>
+          <label>
+            Message
+            <textarea
+              rows="4"
+              aria-invalid={!!errors.message}
+              {...register('message', {
+                required: 'Write a message.',
+                minLength: { value: 10, message: 'Use at least 10 characters.' },
+              })}
+            />
+            {errors.message && <small className="field-error">{errors.message.message}</small>}
+          </label>
 
-        {error && <p className="form-error" role="alert">{error}</p>}
-        {notice && <p className="notice" role="status">{notice}</p>}
-
-        <div className="form-actions">
-          <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : editingId ? 'Update' : 'Create'}
-          </button>
-          {editingId && (
-            <button type="button" className="secondary" onClick={cancelEdit}>
-              Cancel
+          <div className="form-actions">
+            <button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Saving…' : editingId ? 'Update' : 'Create'}
             </button>
-          )}
-        </div>
-      </form>
+            {editingId && (
+              <button type="button" className="secondary" onClick={cancelEdit}>
+                Cancel
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+
+      {/* Messages visibles par tous (erreurs de chargement incluses) */}
+      {error && <p className="form-error" role="alert">{error}</p>}
+      {notice && <p className="notice" role="status">{notice}</p>}
 
       <div className="list-header">
         <h3>All contacts ({contacts.length})</h3>
-        {contacts.length > 0 && (
+        {isAdmin && contacts.length > 0 && (
           <button type="button" className="danger" onClick={removeAll}>
             Delete all
           </button>
@@ -180,14 +185,18 @@ export default function ContactsAdmin() {
                 <p>{c.message}</p>
                 <small>{new Date(c.createdAt).toLocaleString()}</small>
               </div>
-              <div className="row-actions">
-                <button type="button" className="secondary" onClick={() => startEdit(c)}>
-                  Edit
-                </button>
-                <button type="button" className="danger" onClick={() => remove(c._id)}>
-                  Delete
-                </button>
-              </div>
+
+              {/* Edit / Delete : admin seulement */}
+              {isAdmin && (
+                <div className="row-actions">
+                  <button type="button" className="secondary" onClick={() => startEdit(c)}>
+                    Edit
+                  </button>
+                  <button type="button" className="danger" onClick={() => remove(c._id)}>
+                    Delete
+                  </button>
+                </div>
+              )}
             </li>
           ))}
         </ul>

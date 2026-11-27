@@ -7,14 +7,14 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Restore the session after a page refresh
+ 
   useEffect(() => {
     if (!localStorage.getItem('token')) {
       setLoading(false);
       return;
     }
     getMe()
-      .then(setUser)
+      .then((data) => setUser(data.user ?? data)) 
       .catch(() => localStorage.removeItem('token'))
       .finally(() => setLoading(false));
   }, []);
@@ -32,8 +32,14 @@ export function AuthProvider({ children }) {
   };
 
   const signOut = async () => {
-    await logout();
-    setUser(null);
+    try {
+      await logout();
+    } catch (e) {
+      console.error('Logout failed:', e);
+    } finally {
+      localStorage.removeItem('token');
+      setUser(null);
+    }
   };
 
   const value = { user, loading, isAuthenticated: !!user, isAdmin: user?.role === 'admin', login, register, signOut };

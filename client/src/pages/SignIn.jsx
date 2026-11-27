@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { signIn } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
 export default function SignIn({ onSuccess }) {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -17,9 +18,9 @@ export default function SignIn({ onSuccess }) {
   const submit = async ({ email, password }) => {
     setServerError('');
     try {
-      const data = await signIn({ email, password });
+      const data = await login({ email, password }); 
       onSuccess?.(data.user);
-      navigate('/'); 
+      navigate(data.user.role === 'admin' ? '/contacts-admin' : '/');
     } catch (e) {
       setServerError(e.message);
     }
@@ -57,7 +58,7 @@ export default function SignIn({ onSuccess }) {
       <button disabled={isSubmitting}>{isSubmitting ? 'Signing in…' : 'Sign in'}</button>
 
       <p className="auth-switch">
-        Don&apos;t have an account? <Link to="/SignUp">Sign up</Link>
+        Don&apos;t have an account? <Link to="/signup">Sign up</Link>
       </p>
     </form>
   );
