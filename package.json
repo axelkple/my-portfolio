@@ -25,6 +25,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "axios": "^1.22.0",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.0",
     "compression": "^1.8.0",
@@ -35,7 +40,11 @@
     "global": "^4.4.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-     "vite": "^5.4.21",
-    "mongoose": "^9.11.4"
+    "mongoose": "^9.11.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^6.30.6",
+    "vite": "^5.4.21"
   }
 }
