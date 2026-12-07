@@ -1,4 +1,4 @@
-import Education from '../models/education.js';
+import Education from '../models/Education.js';
 
 // GET /api/educations - list all
 export const getAll = async (req, res) => {
