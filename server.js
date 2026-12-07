@@ -27,11 +27,13 @@ if (!MONGO_URI) {
 
 
 
+const PORT = process.env.PORT || 3000;
+
 mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log('MongoDB Portfolio Database Connected Successfully!');
-    app.listen(3000, () => console.log('Server running at http://localhost:3000/'));
+    app.listen(PORT, () => console.log('Server running'));
   })
   .catch((error) => {
     console.error('MongoDB Connection Failed Error:', error.message);
