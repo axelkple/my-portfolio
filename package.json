@@ -12,6 +12,7 @@
     "@babel/preset-env": "^7.27.2",
     "babel-loader": "^10.0.0",
     "concurrently": "^9.1.2",
+    "cypress": "^16.5.0",
     "jest": "^30.5.2",
     "mongodb-memory-server": "^11.3.0",
     "nodemon": "^3.1.14"
@@ -20,11 +21,9 @@
     "dev": "concurrently 'vite' \"nodemon server.js\"",
     "build": "vite build",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-      "seed:admin": "node server/seed-admin.js",
+    "seed:admin": "node server/seed-admin.js",
     "preview": "vite preview"
   },
-
-
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.0",
