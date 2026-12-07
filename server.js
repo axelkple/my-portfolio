@@ -25,7 +25,10 @@ if (!MONGO_URI) {
   process.exit(1);
 }
 
-
+const at = MONGO_URI.lastIndexOf('@');
+console.log('URI schéma:', MONGO_URI.split('://')[0],
+            '| partie hôte:', JSON.stringify(MONGO_URI.slice(at + 1)),
+            '| longueur:', MONGO_URI.length);
 
 const PORT = process.env.PORT || 3000;
 
