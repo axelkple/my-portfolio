@@ -31,6 +31,24 @@ app.use(cors({ origin: allowedOrigin }));
 
 const PORT = process.env.PORT || 3000;
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''));
+
+// URL de déploiement et de branche de VOTRE projet Vercel uniquement
+const vercelUrls = /^https:\/\/my-portfolio-25jt(-[a-z0-9-]+)?-axelnoel\.vercel\.app$/;
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || vercelUrls.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+  })
+);
+
 mongoose
   .connect(MONGO_URI)
   .then(() => {
