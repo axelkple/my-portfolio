@@ -8,35 +8,18 @@ import userRouter from './server/routes/user.js';
 import educationRouter from './server/routes/educations.js';
 import projectRouter from './server/routes/project.js';
 
-app.use(cors({ origin: 'http://localhost:5173' }));
-
-app.use('/src', assetsRouter);
-app.use('/api/users', userRouter);
-app.use('/api/contacts', contactRouter);
-app.use('/api/educations', educationRouter);
-app.use('/api/projects', projectRouter);
-app.use('/', (req, res) => {
-  res.send({ message: 'Welcome to my Portfolio application' });
-});
-
-const MONGO_URI = process.env.MONGO_URI;
-if (!MONGO_URI) {
-  console.error('MONGO_URI is missing in .env');
-  process.exit(1);
-}
-
-const allowedOrigin = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
-console.log('CORS autorisé pour :', allowedOrigin);
-app.use(cors({ origin: allowedOrigin }));
-
-const PORT = process.env.PORT || 3000;
-
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+// --- CORS (must come BEFORE the routes) ---
+const allowedOrigins = (
+  process.env.CLIENT_URL ||
+  'http://localhost:5173,https://my-portfolio-25jt.vercel.app'
+)
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''));
 
-// URL de déploiement et de branche de VOTRE projet Vercel uniquement
+// Preview/branch URLs for your Vercel project only
 const vercelUrls = /^https:\/\/my-portfolio-25jt(-[a-z0-9-]+)?-axelnoel\.vercel\.app$/;
+
+console.log('CORS autorisé pour :', allowedOrigins);
 
 app.use(
   cors({
@@ -46,8 +29,28 @@ app.use(
       }
       return callback(null, false);
     },
+    credentials: true,
   })
 );
+
+// --- Routes ---
+app.use('/src', assetsRouter);
+app.use('/api/users', userRouter);
+app.use('/api/contacts', contactRouter);
+app.use('/api/educations', educationRouter);
+app.use('/api/projects', projectRouter);
+app.use('/', (req, res) => {
+  res.send({ message: 'Welcome to my Portfolio application' });
+});
+
+// --- Database + start ---
+const MONGO_URI = process.env.MONGO_URI;
+if (!MONGO_URI) {
+  console.error('MONGO_URI is missing in .env');
+  process.exit(1);
+}
+
+const PORT = process.env.PORT || 3000;
 
 mongoose
   .connect(MONGO_URI)
