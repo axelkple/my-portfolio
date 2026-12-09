@@ -21,6 +21,9 @@ export default function About() {
             of web applications. Currently, enrolled in an advance diploma program at Centennial College studying software 
             engineering specializing in Artificial Intelligence
           </p>
+          <p>
+            I am a highly motivated and results-driven software engineer with a passion for developing innovative solutions that solve complex problems. I have a strong background in web development, with expertise in front-end and back-end technologies, as well as experience in cloud computing and database management. I am a quick learner and thrive in fast-paced environments, always seeking to expand my knowledge and skills.
+          </p>
           <Link className="btn" to="/contact">Get in touch</Link>
         </div>
       </section>
